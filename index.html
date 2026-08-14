@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Luxe Grand Villa — Book Direct</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600&amp;family=Inter:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<style>
+  :root{
+    --ink:#12241c;
+    --sand:#f2ead9;
+    --teal:#1a746d;
+    --teal-deep:#0f4b46;
+    --gold:#c9a227;
+    --paper:#faf6ec;
+    --line: rgba(18,36,28,0.14);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    margin:0;
+    letter-spacing:-0.01em;
+  }
+  .mono{
+    font-family:'Space Mono', monospace;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+  }
+  a{color:inherit;}
+  img{display:block;width:100%;height:100%;object-fit:cover;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-end;
+    color:var(--sand);
+    overflow:hidden;
+  }
+  .hero-bg{ position:absolute; inset:0; z-index:0; }
+  .hero-frame{
+    position:absolute; inset:0;
+    width:100%; height:100%; object-fit:cover;
+    opacity:0;
+    animation: heroFade 20s infinite;
+    will-change:opacity;
+  }
+  @keyframes heroFade{
+    0%, 3%{ opacity:1; }
+    22%{ opacity:1; }
+    27%{ opacity:0; }
+    100%{ opacity:0; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .hero-frame{ animation:none; opacity:0; }
+    .hero-frame:first-child{ opacity:1; }
+  }
+  .hero::after{
+    content:"";
+    position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(15,25,20,0.15) 0%, rgba(12,20,16,0.35) 55%, rgba(10,16,13,0.92) 100%);
+    z-index:1;
+  }
+  .hero-top{
+    position:relative; z-index:2;
+    display:flex; justify-content:space-between; align-items:center;
+    padding:28px clamp(20px,5vw,64px) 0;
+  }
+  .brand{
+    font-family:'Fraunces', serif;
+    font-size:19px;
+    letter-spacing:0.02em;
+  }
+  .hero-badge{
+    font-size:11px;
+    padding:6px 12px;
+    border:1px solid rgba(242,234,217,0.5);
+    border-radius:999px;
+  }
+  .hero-body{
+    position:relative; z-index:2;
+    padding:0 clamp(20px,5vw,64px) 56px;
+    max-width:920px;
+  }
+  .hero-eyebrow{
+    font-size:12px;
+    color:var(--gold);
+    margin-bottom:18px;
+  }
+  .hero h1{
+    font-size:clamp(42px, 7vw, 88px);
+    line-height:0.98;
+  }
+  .hero-sub{
+    margin-top:20px;
+    font-size:clamp(15px,2vw,18px);
+    max-width:560px;
+    color:rgba(242,234,217,0.85);
+    line-height:1.6;
+  }
+  .hero-facts{
+    display:flex; flex-wrap:wrap; gap:28px;
+    margin-top:36px;
+    padding-top:24px;
+    border-top:1px solid rgba(242,234,217,0.25);
+  }
+  .fact-num{ font-family:'Fraunces', serif; font-size:26px; }
+  .fact-label{ font-size:11px; color:rgba(242,234,217,0.65); margin-top:2px;}
+
+  /* ---------- TICKET / SAVINGS STRIP (signature element) ---------- */
+  .ticket-wrap{
+    padding:80px clamp(20px,5vw,64px);
+    background:var(--ink);
+  }
+  .ticket-label{
+    color:var(--gold);
+    font-size:12px;
+    text-align:center;
+    margin-bottom:28px;
+  }
+  .ticket{
+    max-width:880px;
+    margin:0 auto;
+    background:var(--sand);
+    color:var(--ink);
+    border-radius:6px;
+    display:grid;
+    grid-template-columns:1fr auto 1fr;
+    align-items:stretch;
+    position:relative;
+    box-shadow:0 30px 60px rgba(0,0,0,0.35);
+  }
+  .ticket-side{ padding:32px 30px; }
+  .ticket-side.old{
+    opacity:0.55;
+  }
+  .ticket-side.old .ticket-price{ text-decoration:line-through; }
+  .ticket-kicker{ font-size:11px; margin-bottom:14px; color:var(--teal-deep); }
+  .ticket-price{ font-family:'Fraunces', serif; font-size:38px; }
+  .ticket-note{ font-size:13px; margin-top:8px; color:rgba(18,36,28,0.65); line-height:1.5;}
+  .ticket-mid{
+    display:flex; align-items:center; justify-content:center;
+    position:relative;
+    padding:0 6px;
+  }
+  .ticket-mid::before, .ticket-mid::after{
+    content:""; position:absolute; left:50%; transform:translateX(-50%);
+    width:26px; height:26px; background:var(--ink); border-radius:50%;
+  }
+  .ticket-mid::before{ top:-13px; }
+  .ticket-mid::after{ bottom:-13px; }
+  .ticket-divider{
+    width:0; height:calc(100% - 20px);
+    border-left:2px dashed rgba(18,36,28,0.3);
+  }
+  .ticket-side.new .ticket-price{ color:var(--teal-deep); }
+  .ticket-save{
+    display:inline-block; margin-top:14px;
+    background:var(--teal-deep); color:var(--sand);
+    font-size:11px; padding:6px 12px; border-radius:999px;
+  }
+
+  /* ---------- GALLERY ---------- */
+  .section{ padding:96px clamp(20px,5vw,64px); }
+  .section-head{
+    display:flex; justify-content:space-between; align-items:flex-end;
+    gap:24px; margin-bottom:44px; flex-wrap:wrap;
+  }
+  .section-eyebrow{ font-size:12px; color:var(--teal-deep); margin-bottom:10px; }
+  .section-head h2{ font-size:clamp(28px,4vw,42px); }
+  .section-desc{ max-width:360px; font-size:14px; color:rgba(18,36,28,0.6); line-height:1.6; }
+
+  .gallery{
+    display:grid;
+    grid-template-columns:repeat(6, 1fr);
+    grid-auto-rows:150px;
+    gap:10px;
+  }
+  .gallery .g1{ grid-column:span 4; grid-row:span 3; }
+  .gallery .g2{ grid-column:span 2; grid-row:span 2; }
+  .gallery .g3{ grid-column:span 2; grid-row:span 1; }
+  .gallery .g4{ grid-column:span 3; grid-row:span 2; }
+  .gallery .g5{ grid-column:span 3; grid-row:span 2; }
+  .gallery figure{ margin:0; overflow:hidden; border-radius:4px; position:relative;}
+  .gallery figcaption{
+    position:absolute; left:12px; bottom:10px;
+    font-size:11px; color:#fff; background:rgba(15,25,20,0.55);
+    padding:4px 9px; border-radius:999px;
+  }
+
+  /* ---------- AMENITIES ---------- */
+  .amenities{ background:var(--teal-deep); color:var(--sand); }
+  .amen-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:1px;
+    background:rgba(242,234,217,0.15);
+    border:1px solid rgba(242,234,217,0.15);
+  }
+  .amen-cell{ background:var(--teal-deep); padding:32px 28px; }
+  .amen-cell .num{ font-family:'Space Mono',monospace; font-size:12px; color:var(--gold); }
+  .amen-cell h3{ font-size:20px; margin-top:14px; }
+  .amen-cell p{ font-size:13.5px; color:rgba(242,234,217,0.75); margin-top:10px; line-height:1.55;}
+
+  /* ---------- ROOMS ---------- */
+  .rooms-list{ display:flex; flex-direction:column; }
+  .room-row{
+    display:grid; grid-template-columns:60px 1fr auto; gap:20px;
+    padding:22px 0; border-top:1px solid var(--line); align-items:center;
+  }
+  .room-row:last-child{ border-bottom:1px solid var(--line); }
+  .room-idx{ font-family:'Fraunces',serif; font-size:20px; color:var(--gold-deep, var(--teal-deep)); }
+  .room-name{ font-size:16px; font-weight:600; }
+  .room-detail{ font-size:13px; color:rgba(18,36,28,0.6); margin-top:4px; }
+  .room-tag{ font-size:11px; color:var(--teal-deep); border:1px solid var(--teal-deep); padding:5px 11px; border-radius:999px; white-space:nowrap;}
+
+  /* ---------- LOCATION ---------- */
+  .location-section{ padding:96px clamp(20px,5vw,64px) 20px; }
+  .location-map{ margin-top:38px; overflow:hidden; border-radius:6px; border:1px solid rgba(18,36,28,0.12); box-shadow:0 18px 50px rgba(18,36,28,0.08); }
+  .location-map iframe{ display:block; width:100%; height:min(62vw,560px); border:0; }
+
+  /* ---------- CTA FOOTER ---------- */
+  .cta{
+    background:var(--ink); color:var(--sand);
+    padding:110px clamp(20px,5vw,64px);
+    text-align:center;
+  }
+  .cta h2{ font-size:clamp(32px,5vw,54px); max-width:720px; margin:0 auto; }
+  .cta p{ margin-top:18px; color:rgba(242,234,217,0.7); font-size:15px; }
+  .cta-btn{
+    display:inline-block; margin-top:34px;
+    background:var(--gold); color:var(--ink);
+    font-weight:600; font-size:14px;
+    padding:16px 34px; border-radius:999px;
+    text-decoration:none;
+  }
+  .foot-note{ margin-top:60px; font-size:11px; color:rgba(242,234,217,0.4); }
+
+  @media (max-width:760px){
+    .ticket{ grid-template-columns:1fr; }
+    .ticket-mid{ padding:14px 0; }
+    .ticket-mid::before,.ticket-mid::after{ display:none; }
+    .ticket-divider{ width:calc(100% - 20px); height:0; border-left:none; border-top:2px dashed rgba(18,36,28,0.3); }
+    .gallery{ grid-template-columns:repeat(2,1fr); grid-auto-rows:150px; }
+    .gallery .g1,.gallery .g2,.gallery .g3,.gallery .g4,.gallery .g5{ grid-column:span 2; grid-row:span 2; }
+    .amen-grid{ grid-template-columns:1fr; }
+    .room-row{ grid-template-columns:40px 1fr; }
+    .room-row .room-tag{ grid-column:2; width:fit-content; }
+  }
+
+  @media (prefers-reduced-motion: reduce){ html{ scroll-behavior:auto; } }
+</style>
+</head>
+<body>
+<section class="hero">
+<div class="hero-bg">
+<img alt="Private heated pool" class="hero-frame" src="6cc89ed2-d502-4985-bcfb-8a99af33de27.avif" style="animation-delay:0s;"/>
+<img alt="Villa exterior" class="hero-frame" src="b7e43e57-ea5f-4bf5-a658-26a0bf2a7098.avif" style="animation-delay:5s;"/>
+<img alt="Open-concept living room" class="hero-frame" src="18633883-a1f2-4309-8f18-228587e56587.avif" style="animation-delay:10s;"/>
+<img alt="Chef's kitchen" class="hero-frame" src="811df490-a04e-4cc3-960d-86c69d08c547.webp" style="animation-delay:15s;"/>
+</div>
+<div class="hero-top">
+<div class="brand">The Luxe Grand Villa</div>
+<div class="hero-badge mono">Hollywood, FL</div>
+</div>
+<div class="hero-body">
+<div class="hero-eyebrow mono">Book direct · No platform fees</div>
+<h1>Your private resort,<br/>five minutes from the boardwalk.</h1>
+<p class="hero-sub">A modern 4-bedroom villa with a heated pool, glass wine room, and chef's kitchen — reserved straight with the host, not through a marketplace.</p>
+<div class="hero-facts">
+<div><div class="fact-num">15</div><div class="fact-label mono">Guests</div></div>
+<div><div class="fact-num">4</div><div class="fact-label mono">Bedrooms</div></div>
+<div><div class="fact-num">8</div><div class="fact-label mono">Beds</div></div>
+<div><div class="fact-num">3</div><div class="fact-label mono">Bathrooms</div></div>
+<div><div class="fact-num">4.62</div><div class="fact-label mono">Rating · 29 stays</div></div>
+</div>
+</div>
+</section>
+<section class="ticket-wrap">
+<div class="ticket-label mono">What booking direct actually saves you</div>
+<div class="ticket">
+<div class="ticket-side old">
+<div class="ticket-kicker mono">Through the platform</div>
+<div class="ticket-price">$1,243</div>
+<div class="ticket-note">2 nights + service fee, cleaning fee and taxes added at checkout.</div>
+</div>
+<div class="ticket-mid"><div class="ticket-divider"></div></div>
+<div class="ticket-side new">
+<div class="ticket-kicker mono">Booking direct</div>
+<div class="ticket-price">$1,090</div>
+<div class="ticket-note">Same villa, same host — the service fee never gets added.</div>
+<span class="ticket-save mono">You save ~$153</span>
+</div>
+</div>
+</section>
+<section class="section">
+<div class="section-head">
+<div>
+<div class="section-eyebrow mono">Inside the villa</div>
+<h2>Every room, natural light.</h2>
+</div>
+<p class="section-desc">20-foot ceilings and an open floor plan connect the chef's kitchen, living room and glass-enclosed wine wall into one bright space.</p>
+</div>
+<div class="gallery">
+<figure class="g1"><img alt="Open-concept living room" loading="lazy" src="18633883-a1f2-4309-8f18-228587e56587.avif"/><figcaption>Living room</figcaption></figure>
+<figure class="g2"><img alt="Villa exterior" loading="lazy" src="b7e43e57-ea5f-4bf5-a658-26a0bf2a7098.avif"/><figcaption>Exterior</figcaption></figure>
+<figure class="g3"><img alt="Glass staircase" loading="lazy" src="2f18a926-a7ff-4b45-8b3e-d8376ca44105.avif"/><figcaption>Wine room</figcaption></figure>
+<figure class="g4"><img alt="Chef’s kitchen" loading="lazy" src="1b27eb56-11cd-48b0-ae28-f835240600e0.avif"/><figcaption>Chef's kitchen</figcaption></figure>
+<figure class="g5"><img alt="Primary bedroom" loading="lazy" src="c858b89b-8ea3-4fac-8b9d-3642336e2f8d.avif"/><figcaption>Primary bedroom</figcaption></figure>
+</div>
+</section>
+<section class="amenities">
+<div class="section" style="padding-top:0;">
+<div class="section-head" style="border:none;">
+<div>
+<div class="section-eyebrow mono" style="color:var(--gold);">The essentials</div>
+<h2>Built for a long weekend with people you like.</h2>
+</div>
+</div>
+<div class="amen-grid">
+<div class="amen-cell">
+<div class="num">01</div>
+<h3>Heated pool</h3>
+<p>Private, palm-lined, heated on request 48h before arrival.</p>
+</div>
+<div class="amen-cell">
+<div class="num">02</div>
+<h3>Chef's kitchen</h3>
+<p>Double oven, full cookware, waffle maker, air fryer, Keurig.</p>
+</div>
+<div class="amen-cell">
+<div class="num">03</div>
+<h3>Wine room</h3>
+<p>Glass-enclosed, temperature-considered, right under the stairs.</p>
+</div>
+<div class="amen-cell">
+<div class="num">04</div>
+<h3>4-car parking</h3>
+<p>Private driveway — no street parking hunt after a beach day.</p>
+</div>
+<div class="amen-cell">
+<div class="num">05</div>
+<h3>Pet friendly</h3>
+<p>One pet per stay, $300 fee. Just keep the doors closed.</p>
+</div>
+<div class="amen-cell">
+<div class="num">06</div>
+<h3>Laundry on-site</h3>
+<p>Washer, dryer, iron — first floor, ready for a full house.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="section">
+<div class="section-head">
+<div>
+<div class="section-eyebrow mono">Sleeping arrangements</div>
+<h2>4 bedrooms, 8 beds, room for 15.</h2>
+</div>
+</div>
+<div class="rooms-list">
+<div class="room-row">
+<div class="room-idx">01</div>
+<div><div class="room-name">Master bedroom</div><div class="room-detail">King bed · Smart TV · Jack &amp; Jill bathroom</div></div>
+<div class="room-tag mono">First floor</div>
+</div>
+<div class="room-row">
+<div class="room-idx">02</div>
+<div><div class="room-name">Bedroom two</div><div class="room-detail">Two queens + single futon · Smart TV · Private bathroom</div></div>
+<div class="room-tag mono">Second floor</div>
+</div>
+<div class="room-row">
+<div class="room-idx">03</div>
+<div><div class="room-name">Bedroom three</div><div class="room-detail">Two queens · Jack &amp; Jill bathroom</div></div>
+<div class="room-tag mono">Second floor</div>
+</div>
+<div class="room-row">
+<div class="room-idx">04</div>
+<div><div class="room-name">Bedroom four</div><div class="room-detail">Two queens · Smart TV · Shared bathroom</div></div>
+<div class="room-tag mono">Second floor</div>
+</div>
+</div>
+</section>
+<section class="location-section"><div class="section-head">
+<div>
+<div class="section-eyebrow mono">Location</div>
+<h2>See exactly where you’ll be.</h2>
+</div>
+<p class="section-desc">Explore the villa’s surroundings and get a feel for the area before your stay.</p>
+</div>
+<div class="location-map">
+<iframe allowfullscreen="" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.google.com/maps/embed?pb=!4v1786678375137!6m8!1m7!1s0pMvlCe8TLPluLA3KYEGCA!2m2!1d26.00637564900923!2d-80.12856796186162!3f180.61!4f-1.3400000000000034!5f0.8160813932612223" title="Villa location map" width="600"></iframe>
+</div></section><section class="cta">
+<div class="section-eyebrow mono" style="color:var(--gold);">Ready when you are</div>
+<h2>Skip the platform. Talk to the host directly.</h2>
+<p>Send your dates and we'll hold the villa for you — same place, same reviews, none of the markup.</p>
+<a class="cta-btn" href="#">Request these dates</a>
+<div class="foot-note mono">The Luxe Grand Villa · Hollywood, Florida · Hosted by The Glam</div><div class="foot-note mono" style="margin-top:14px; opacity:.75;">Designed &amp; developed by Marcos Barnechea</div>
+</section>
+</body>
+</html>
